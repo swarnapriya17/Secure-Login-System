@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Defensive Login & Session System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-wrapper">
+        <!-- AUTH CONTAINER -->
+        <div id="authContainer" class="card">
+            <div class="tabs">
+                <button id="tabLogin" class="tab-btn active" onclick="switchTab('login')">Sign In</button>
+                <button id="tabRegister" class="tab-btn" onclick="switchTab('register')">Register Account</button>
+            </div>
+
+            <!-- Form Wrapper -->
+            <form id="authForm" onsubmit="handleAuthSubmit(event)">
+                <h2 id="formTitle">Welcome Back</h2>
+                
+                <div class="form-group">
+                    <label for="username">Username / Email</label>
+                    <input type="text" id="username" required autocomplete="off">
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" required>
+                </div>
+
+                <!-- 2FA Field (Hidden dynamically until login triggers it) -->
+                <div class="form-group" id="2faGroup" style="display: none;">
+                    <label for="twoFactorCode" class="accent-label">🔒 Enter 2FA Token (Check Secret Generator Below)</label>
+                    <input type="text" id="twoFactorCode" maxlength="6" placeholder="123456">
+                </div>
+
+                <button type="submit" id="submitBtn">Authenticate</button>
+            </form>
+            <p id="msgFeedback" class="feedback-msg"></p>
+        </div>
+
+        <!-- PROTECTED DASHBOARD CONTAINER -->
+        <div id="dashboardContainer" class="card protected-view" style="display: none;">
+            <div class="dash-header">
+                <h2>🔒 Encrypted Session Vault</h2>
+                <button class="logout-btn" onclick="handleLogout()">Secure Logout</button>
+            </div>
+            <hr>
+            <p>Welcome back, <strong id="userDisplay">User</strong>! Your cryptographic user session token is active and authorized.</p>
+            
+            <div class="security-readout">
+                <h4>Active Session Diagnostics:</h4>
+                <ul>
+                    <li><strong>Password Storage:</strong> Salted & Hashed via simulated <code>Bcrypt (Work Factor: 10)</code></li>
+                    <li><strong>SQL Injection Shield:</strong> Activated (Parameterized String Binding)</li>
+                    <li><strong>Session Tracking:</strong> State-managed <code>HttpOnly Session ID Token</code></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- OPTIONAL FEATURE: LIVE 2FA SIMULATOR COMPONENT -->
+        <div class="card tfa-simulator">
+            <h4>🔐 Integrated Multi-Factor Authenticator (MFA)</h4>
+            <p class="sim-text">In a live system, this 6-digit rolling token would sync to an app like Google Authenticator.</p>
+            <div class="token-display">
+                <span id="current2faToken">------</span>
+                <div class="progress-bar"><div id="progressFill"></div></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

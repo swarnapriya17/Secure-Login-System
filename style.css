@@ -1,0 +1,70 @@
+:root {
+    --bg: #0b0f19;
+    --surface: #161b26;
+    --border: #242b3d;
+    --primary: #3b82f6;
+    --accent: #10b981;
+    --text: #f3f4f6;
+    --text-dim: #9ca3af;
+    --error: #ef4444;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.app-wrapper { width: 100%; max-width: 450px; display: flex; flex-direction: column; gap: 20px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 30px; box-shadow: 0 10px 25px rgba(0,0,0,0.5); }
+.tabs { display: flex; gap: 10px; margin-bottom: 25px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+.tab-btn { background: none; border: none; color: var(--text-dim); font-size: 1rem; font-weight: 600; cursor: pointer; padding: 5px 10px; }
+.tab-btn.active { color: var(--primary); border-bottom: 2px solid var(--primary); }
+
+h2 { margin-top: 0; font-weight: 700; }
+.form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 20px; }
+label { font-size: 0.85rem; color: var(--text-dim); font-weight: 500; }
+.accent-label { color: var(--accent); font-weight: bold; }
+
+input {
+    background: #0b0f19;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 12px;
+    color: white;
+    font-size: 1rem;
+    transition: 0.2s;
+}
+input:focus { border-color: var(--primary); outline: none; }
+
+button[type="submit"], .logout-btn {
+    width: 100%; background: var(--primary); color: white; border: none; padding: 12px;
+    border-radius: 6px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: 0.2s;
+}
+button[type="submit"]:hover { opacity: 0.9; }
+
+.dash-header { display: flex; justify-content: space-between; align-items: center; }
+.logout-btn { width: auto; padding: 8px 16px; background: #374151; font-size: 0.85rem; }
+.logout-btn:hover { background: var(--error); }
+
+.feedback-msg { font-size: 0.9rem; text-align: center; font-weight: 500; margin-top: 15px; }
+.feedback-msg.success { color: var(--accent); }
+.feedback-msg.danger { color: var(--error); }
+
+/* 2FA Authenticator UI */
+.tfa-simulator { padding: 20px; text-align: center; }
+.tfa-simulator h4 { margin: 0 0 5px 0; color: var(--accent); }
+.sim-text { font-size: 0.75rem; color: var(--text-dim); margin: 0 0 15px 0; }
+.token-display { font-family: monospace; font-size: 2rem; font-weight: bold; letter-spacing: 4px; color: var(--text); }
+.progress-bar { background: #0b0f19; height: 4px; border-radius: 2px; width: 60px; margin: 8px auto 0; overflow: hidden; }
+.progress-fill { background: var(--accent); height: 100%; width: 100%; }
+#progressFill { background: var(--accent); height: 100%; width: 100%; transition: width 1s linear; }
+.security-readout { background: #0b0f19; padding: 15px; border-radius: 8px; margin-top: 20px; font-size: 0.85rem; }
+.security-readout ul { padding-left: 20px; margin: 10px 0 0 0; line-height: 1.6; }
